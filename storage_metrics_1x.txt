@@ -1,0 +1,68 @@
+=== 1. CASSANDRA TABLESTATS (1x) ===
+Total number of tables: 45
+----------------
+Keyspace : glc_disaster_ks
+	Read Count: 0
+	Read Latency: NaN ms
+	Write Count: 0
+	Write Latency: NaN ms
+	Pending Flushes: 0
+		Table: landslide_events
+		SSTable count: 1
+		Old SSTable count: 0
+		Space used (live): 4466887
+		Space used (total): 4466887
+		Space used by snapshots (total): 0
+		Off heap memory used (total): 5088
+		SSTable Compression Ratio: 0.5343199095985744
+		Number of partitions (estimate): 700
+		Memtable cell count: 0
+		Memtable data size: 0
+		Memtable off heap memory used: 0
+		Memtable switch count: 0
+		Speculative retries: 0
+		Local read count: 0
+		Local read latency: NaN ms
+		Local write count: 0
+		Local write latency: NaN ms
+		Pending flushes: 0
+		Percent repaired: 0.0
+		Bytes repaired: 0.000KiB
+		Bytes unrepaired: 7.917MiB
+		Bytes pending repair: 0.000KiB
+		Bloom filter false positives: 0
+		Bloom filter false ratio: 0.00000
+		Bloom filter space used: 888
+		Bloom filter off heap memory used: 880
+		Index summary off heap memory used: 144
+		Compression metadata off heap memory used: 4064
+		Compacted partition minimum bytes: 259
+		Compacted partition maximum bytes: 943127
+		Compacted partition mean bytes: 13025
+		Average live cells per slice (last five minutes): NaN
+		Maximum live cells per slice (last five minutes): 0
+		Average tombstones per slice (last five minutes): NaN
+		Maximum tombstones per slice (last five minutes): 0
+		Dropped Mutations: 0
+		Droppable tombstone ratio: 0.00003
+
+----------------
+
+
+=== 2. ELASTICSEARCH INDICES & SEGMENTS (1x) ===
+health status index                    uuid                   pri rep docs.count docs.deleted store.size pri.store.size dataset.size
+green  open   global_landslide_catalog 1HY9z2_hRhuxhi0OFMpChw   1   0      11033            1     10.9mb         10.9mb       10.9mb
+
+
+index                    shard prirep ip         segment generation docs.count docs.deleted    size size.memory committed searchable version compound
+global_landslide_catalog 0     p      172.18.0.4 _0               0        211            1 237.7kb           0 true      true       9.8.0   true
+global_landslide_catalog 0     p      172.18.0.4 _1               1        788            0 825.6kb           0 true      true       9.8.0   true
+global_landslide_catalog 0     p      172.18.0.4 _2               2        322            0 393.6kb           0 true      true       9.8.0   true
+global_landslide_catalog 0     p      172.18.0.4 _3               3       9711            0   9.5mb           0 true      true       9.8.0   true
+global_landslide_catalog 0     p      172.18.0.4 _9               9          1            0  15.2kb           0 true      true       9.8.0   true
+
+
+
+=== 3. HDFS PARQUET DISK USAGE (1x) ===
+4.2 M  12.5 M  /glc_data/glc_baseline.parquet
+

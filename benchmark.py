@@ -30,8 +30,8 @@ TABLE = os.getenv("CASSANDRA_TABLE", "landslide_events")
 ES_URL = os.getenv("ES_URL", "http://localhost:9200").rstrip("/")
 ES_INDEX = os.getenv("ES_INDEX", "global_landslide_catalog")
 
-ITERATIONS = int(os.getenv("BENCH_ITERATIONS", "100"))
-WARMUP = int(os.getenv("BENCH_WARMUP", "10"))
+ITERATIONS = int(os.getenv("BENCH_ITERATIONS", "10"))
+WARMUP = int(os.getenv("BENCH_WARMUP", "2"))
 TIMEOUT = int(os.getenv("BENCH_TIMEOUT", "60"))
 RESOURCE_INTERVAL = float(os.getenv("RESOURCE_INTERVAL", "1.0"))
 
@@ -233,6 +233,8 @@ spark = (
     .master("local[2]")
     .config("spark.hadoop.fs.defaultFS", "hdfs://hdfs-namenode:9000")
     .config("spark.sql.shuffle.partitions", "2")
+    .config("spark.hadoop.dfs.replication", "1")
+    .config("spark.hadoop.mapreduce.fileoutputcommitter.algorithm.version", "2")
     .getOrCreate()
 )
 spark.sparkContext.setLogLevel("ERROR")
@@ -390,6 +392,7 @@ def run_spark_benchmark():
             "docker", "exec", SPARK_CONTAINER,
             "/opt/spark/bin/spark-submit",
             "--master", SPARK_MASTER,
+            "--driver-memory", "2g",
             worker_container,
             HDFS_PARQUET_PATH,
             result_container,
